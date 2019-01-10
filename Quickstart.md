@@ -76,7 +76,26 @@ A rule can (but does not have to) contain one or any number of any of the follow
 - a unit reference, which is done by writing the special character for the type of unit referenced, and then the unit's name surrounded by brackets (and possibly modifiers within the brackets as well)
 
 ### Types of units
+#### Intent
+Intents are entry points of the generator in the template file, which means there must be at least one intent in the template file(s) in order to have a non-empty example generation.
 
-### Generation rules
+Defining an intent comes down to saying:
+> I want *Chatette* to generate *X* examples denoted as having the intent *Y*.
+
+After an intent declaration, we can thus give the number of examples that should be generated. If no number is given, *Chatette* will generate all possible examples.
+
+Here is an example of a simple intent definition:
+```
+%[greeting](2)
+   hello
+   hi
+   greetings
+```
+
+#### Alias
+
+#### Slot
+
+### Modifiers
 
 # Running *Chatette*
