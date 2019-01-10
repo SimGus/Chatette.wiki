@@ -21,6 +21,7 @@ Each line of the file can be one of 3 types:
    Comment lines begin with a double slash `//`, possibly preceded by any number of whitespace characters (spaces and/or tabs).
 
    Those lines are ignored by the parser.
+   A comment can also be put at the end of another line. The part following the double slash will be ignored by the parser.
 
 2. **Unit declaration initiator**
 
@@ -37,6 +38,21 @@ Each line of the file can be one of 3 types:
 
    Each line defines a generation rule for the current unit being declaration. These rules will also be referred to as *templates*.
 
+A template file thus conforms to the following skeleton:
+```
+// comment
+%[DECLARATION1](something)
+   RULE1
+   RULE2
+
+@[DECLARATION2]
+  RULE1
+  RULE2 // comment
+  RULE3
+~[DECLARATION3] //comment
+   RULE1
+```
+
 ## Units
 A unit is a set of generation rules which can be used in other rules by referring to them.
 To be able to refer to a unit, it must have been defined somewhere in the file(s) being used as templates (not necessarily before it is used).
@@ -52,7 +68,12 @@ The mandatory information in the declarations is:
 
 The optional information and how to declare it will be discussed below.
 
-The second part of a unit definition is the set of generation rules it contains.
+The second part of a unit definition is the set of generation rules it contains. A rule describes how a certain unit may be generated.
+
+A rule can (but does not have to) contain one or any number of any of the following things:
+- one or several words, separated by whitespaces (or tabs)
+- a group of words, which is surrounded by square brackets (`[` and `]`), and to which we can add special modifiers (described below)
+- a unit reference, which is done by writing the special character for the type of unit referenced, and then the unit's name surrounded by brackets (and possibly modifiers within the brackets as well)
 
 ### Types of units
 
