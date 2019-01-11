@@ -14,7 +14,7 @@ This page will quickly describe how to do each step (except for the use of parts
 # Writing template files
 A template file is simply a file containing text written in a certain format in your file system. Even though all the examples you will find in this repository are in file ending with `.chatette`, a specific file extension is not mandatory.
 
-Each line of the file can be one of 3 types:
+Each line of the file can be one of 4 types:
 1. **Empty lines and comments**
 
    Empty lines are lines that contain no characters or only whitespaces.
@@ -35,6 +35,10 @@ Each line of the file can be one of 3 types:
 
    They are the content of a unit declaration.
    One declaration can have several lines of content. The indentation of those lines must be coherent. In other words, for a declaration to be valid, all its contents must be indented in the same way. Different indentations can be used for different declarations, even though this is not advised for clarity purposes.
+
+4. **Inclusion of another file**
+
+   Those lines tell the parser to include another file at this place. They begin with a pipe symbol `|` (no indentation allowed), followed by the path for the file. The path is relative to the template file on which the script was ran (i.e. the "master" file).
 
    Each line defines a generation rule for the current unit being declaration. These rules will also be referred to as *templates*.
 
@@ -136,9 +140,19 @@ We will describe the most useful ones in this section. Other ones exist and are 
 - **Case generation**: this tells the generator to randomly choose between a leading uppercase or lowercase letter for the first letter of the unit or reference on generation. This modifier is denoted by an ampersand `&` placed *before* the name of the unit in the brackets.
 
 #### Usable only with references
-- **Random generation**: adding a question mark `?` right before the closing bracket of a reference, a word group or a choice, tells the generator to randomly decide whether it should ignore this reference/word group/choice or not.
+- **Random generation**: adding a question mark `?` right before the closing bracket of a reference, a word group or a choice, tells the generator to randomly decide whether it should ignore this reference/word group/choice or not. You can put an identifier for this random generation right after the question mark; every reference/word group/choice that has this identifier for its random generation will be generated together or will not be generated at all (rather than some of them being generated and other not).
 
 #### Usable only with declarations
 - **Variation naming**: adding a hashtag followed by a certain name tells the parser that you are making a flavor of a unit. This unit flavor can be referenced in rules as a normal unit, but you can also reference the unit without flavor, which will refer to all the flavors of that unit. It is usually done to make a singular and a plural flavor of the same alias, and use the unit without flavor in places where singular or plural doesn't matter.
 
-# Running *Chatette*
+# Executing *Chatette*
+To run *Chatette* on a template file, simply run the following command:
+```sh
+python -m chatette <path-to-template-file>
+```
+The generated examples will be put in a newly created file in `output/training/output.json` (or several files in the same folder if the output is really large). If you want the output to be put somewhere else, run the following command:
+```sh
+python -m chatette <path-to-template-file> -o <path-to-output-directory>
+```
+
+Other flags are available and are described in this wiki.
