@@ -1,0 +1,6 @@
+- [Quickstart](https://github.com/SimGus/Chatette/wiki/Quickstart)
+- Syntax specifications
+  - Generation rules
+  - Units
+  - Modifiers
+- [Command line interface](https://github.com/SimGus/Chatette/wiki/Command-line-interface)
