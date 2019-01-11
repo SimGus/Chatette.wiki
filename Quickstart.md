@@ -71,9 +71,10 @@ The optional information and how to declare it will be discussed below.
 The second part of a unit definition is the set of generation rules it contains. A rule describes how a certain unit may be generated.
 
 A rule can (but does not have to) contain one or any number of any of the following things:
-- one or several words, separated by whitespaces (or tabs)
-- a group of words, which is surrounded by square brackets (`[` and `]`), and to which we can add special modifiers (described below)
-- a unit reference, which is done by writing the special character for the type of unit referenced, and then the unit's name surrounded by brackets (and possibly modifiers within the brackets as well)
+- one or several words, separated by whitespaces (or tabs);
+- a group of words, which is surrounded by square brackets (`[` and `]`), and to which we can add special modifiers (described below);
+- a unit reference, which is done by writing the special character for the type of unit referenced, and then the unit's name surrounded by brackets (and possibly modifiers within the brackets as well);
+- a choice, which tells the generator to choose one of the rules within the choice and replace the choice with it. It is denoted by curly braces `{` and `}` and the different possibilities are separated by slashes `/`.
 
 ### Types of units
 #### Intent
@@ -89,13 +90,55 @@ Here is an example of a simple intent definition:
 %[greeting](2)
    hello
    hi
-   greetings
+   Hi!
 ```
 
 #### Alias
+An alias simply represents a set of generation rules, which can be used within other rules. An alias could for example be a list of synonyms that can be used interchangeably in generated examples.
+
+Here is an example of a simple alias definition:
+```
+~[FOSS]
+   FOSS
+   Free and Open-Source Software
+   free and open-source software
+   libre and open-source software
+```
+
+Referring to this example inside another rule would thus for instance be done the following way:
+```
+I like ~[FOSS] a lot
+```
 
 #### Slot
+A slot in a generation rule represents what *Rasa NLU* calls an entity, i.e. a finite set of values for a particular variable for which different values mean different things.
+We will sometimes refer to slots as entities.
+
+Here is an example of a simple slot definition.
+```
+@[operating system]
+   Linux
+   Windows
+   macOS
+   FreeBSD/OpenBSD
+```
+
+Referring to this slot in other rules would for instance be done as follows:
+```
+I use @[operating system].
+```
 
 ### Modifiers
+For both unit declarations and references, we can add modifiers to change the behavior of the generator when it encounters the declaration or reference.
+We will describe the most useful ones in this section. Other ones exist and are explain in this wiki.
+
+#### Usable with both declarations and references
+- **Case generation**: this tells the generator to randomly choose between a leading uppercase or lowercase letter for the first letter of the unit or reference on generation. This modifier is denoted by an ampersand `&` placed *before* the name of the unit in the brackets.
+
+#### Usable only with references
+- **Random generation**: adding a question mark `?` right before the closing bracket of a reference, a word group or a choice, tells the generator to randomly decide whether it should ignore this reference/word group/choice or not.
+
+#### Usable only with declarations
+- **Variation naming**: adding a hashtag followed by a certain name tells the parser that you are making a flavor of a unit. This unit flavor can be referenced in rules as a normal unit, but you can also reference the unit without flavor, which will refer to all the flavors of that unit. It is usually done to make a singular and a plural flavor of the same alias, and use the unit without flavor in places where singular or plural doesn't matter.
 
 # Running *Chatette*
