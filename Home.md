@@ -14,7 +14,7 @@ It is available to be downloaded and installed on [PyPI](https://pypi.org/projec
 
 # Table of contents
 - [Quickstart](https://github.com/SimGus/Chatette/wiki/Quickstart)
-- Syntax specifications
+- [Syntax specifications](https://github.com/SimGus/Chatette/wiki/Syntax-specifications)
   - Generation rules
   - Units
   - Modifiers
