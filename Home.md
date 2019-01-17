@@ -2,7 +2,15 @@ Welcome to the *Chatette* wiki!
 
 *This wiki is currently a work-in-progress.*
 
-In this wiki, you will find a description of the *Domain Specific Language* used to make the input templates for *Chatette*.
+This wiki describes to things:
+- how to use *Chatette*
+- the *Domain Specific Language* used to make its input templates
+
+# Introduction
+*Chatette* is a Python package intended to developers of chatbots and other NLP tasks.
+This script is able to generate a large number of examples from a smaller description of their contents, i.e. templates, and this, in a completely custom way.
+
+It is available to be downloaded and installed on [PyPI](https://pypi.org/project/chatette) or [GitHub](https://github.com/SimGus/Chatette).
 
 # Table of contents
 - [Quickstart](https://github.com/SimGus/Chatette/wiki/Quickstart)
