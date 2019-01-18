@@ -11,4 +11,46 @@ If you need to know about *Chatito*'s DSL, you can find its syntax specification
 The templates that are used as inputs for *Chatette* are always text files. We will refer to them as "template files".
 Even though the template files you can find in the [examples](https://github.com/SimGus/Chatette/tree/master/examples) all have the extension `.chatette`, no extension is required.
 
+Those files will first be parsed (i.e. read and "understood" by the parser), then the parsed data will be used to generate examples.
 
+A template file is made up of lines of text. Each line of the file can be one of 4 types:
+1. **Empty lines and comments**
+
+   Empty lines are lines that contain no characters or only whitespaces.
+   Comment lines begin with a double slash `//`, possibly preceded by any number of whitespace characters (spaces and/or tabs).
+
+   Those lines are ignored by the parser.
+   Note that a comment can also be put at the end of another line. This doesn't make the line a *comment line*, simply the part following the double slash will be ignored by the parser.
+
+2. **Unit declaration opener**
+
+   Those lines are not indented and mark the start of a unit. They start with a special character, depending on the type of unit that is being declared. Those special characters are `%`, `@` and `~`.
+   This special character is then directly followed by a set of unicode characters surrounded by opening and closing square brackets (`[` and `]`).
+   This can in turn sometimes be followed by a text surrounded by parentheses.
+
+   We explain in the next subsection what units are and which different unit exist.
+
+3. **Unit declaration content**
+
+   They are the content of a unit declaration.
+   One declaration can have several lines of content. The indentation of those lines must be coherent. In other words, for a declaration to be valid, all its contents must be indented in the same way. Different indentations can be used for different declarations, even though this is not advised for clarity purposes.
+
+4. **Inclusion of another file**
+
+   Those lines tell the parser to include another file at this place. They begin with a pipe symbol `|` (no indentation allowed), followed by the path for the file. The path is relative to the template file on which the script was ran (i.e. the "master" file).
+
+   Each line defines a generation rule for the current unit being declaration. These rules will also be referred to as *templates*.
+
+A template file will thus have a structure that is akin to the following one:
+```
+// COMMENT
+%[DECLARATION](something)
+    RULE1
+@[DECLARATION]
+  RULE1
+  RULE2
+
+~[DECLARATION]
+    RULE1
+    RULE2
+```
