@@ -35,22 +35,22 @@ A template file is made up of lines of text. Each line of the file can be one of
    They are the content of a unit declaration.
    One declaration can have several lines of content. The indentation of those lines must be coherent. In other words, for a declaration to be valid, all its contents must be indented in the same way. Different indentations can be used for different declarations, even though this is not advised for clarity purposes.
 
+   Each line defines a generation rule for the current unit being declaration. These rules will also be referred to as *templates*.
+
 4. **Inclusion of another file**
 
    Those lines tell the parser to include another file at this place. They begin with a pipe symbol `|` (no indentation allowed), followed by the path for the file. The path is relative to the template file on which the script was ran (i.e. the "master" file).
 
-   Each line defines a generation rule for the current unit being declaration. These rules will also be referred to as *templates*.
-
 A template file will thus have a structure that is akin to the following one:
 ```
-// COMMENT
+// comment
 %[DECLARATION](something)
     RULE1
 @[DECLARATION]
-  RULE1
+  RULE1 //comment
   RULE2
 
 ~[DECLARATION]
     RULE1
-    RULE2
+    RULE2//comment
 ```
