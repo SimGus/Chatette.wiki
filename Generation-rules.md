@@ -63,3 +63,8 @@ and
   {Hello/Hi} world
 ```
 As you can see, choices don't need to be used to get a certain result. They are however very useful to prevent your template files from growing too large. An obvious disadvantage is readability.
+
+*****
+Except for simple words, all those sub-rules can have their generation behavior modified thanks to modifiers which are described here<!--TODO-->.
+
+You can also learn which types of units exist here<!--TODO-->.
