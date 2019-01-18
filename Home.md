@@ -1,6 +1,6 @@
 Welcome to the *Chatette* wiki!
 
-*This wiki is currently a work-in-progress.*
+***Disclaimer*: This wiki is currently a work-in-progress.**
 
 This wiki describes to things:
 - how to use *Chatette*
