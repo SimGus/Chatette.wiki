@@ -54,3 +54,9 @@ A template file will thus have a structure that is akin to the following one:
     RULE1
     RULE2//comment
 ```
+
+We describe what generation rules (i.e. templates) are and how to use them on this page.
+
+The different existing units are described on this page.
+
+Generation modifiers used with units and groups are described here.
