@@ -1,6 +1,6 @@
 - [Quickstart](https://github.com/SimGus/Chatette/wiki/Quickstart)
 - [Syntax specifications](https://github.com/SimGus/Chatette/wiki/Syntax-specifications)
   - [Generation rules](https://github.com/SimGus/Chatette/wiki/Generation-rules)
-  - Units
+  - [Units](https://github.com/SimGus/Chatette/wiki/Units)
   - Modifiers
 - [Command line interface](https://github.com/SimGus/Chatette/wiki/Command-line-interface)
