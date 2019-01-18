@@ -6,7 +6,7 @@ This wiki describes to things:
 - how to use *Chatette*
 - the *Domain Specific Language* used to make its input templates
 
-It is *strongly* advised to know what *Natural Language Understanding* is or to have read and understood the [documentation of *Rasa NLU*](https://rasa.com/docs/nlu/) before reading this wiki.
+It is **strongly** advised to know what *Natural Language Understanding* is or to have read and understood the [documentation of *Rasa NLU*](https://rasa.com/docs/nlu/) before reading this wiki.
 
 # Introduction
 *Chatette* is a Python package intended to developers of chatbots and other NLP tasks.
