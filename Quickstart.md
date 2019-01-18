@@ -15,32 +15,10 @@ This page will quickly describe how to do each step (except for the use of parts
 A template file is simply a file containing text written in a certain format in your file system. Even though all the examples you will find in this repository are in file ending with `.chatette`, a specific file extension is not mandatory.
 
 Each line of the file can be one of 4 types:
-1. **Empty lines and comments**
-
-   Empty lines are lines that contain no characters or only whitespaces.
-   Comment lines begin with a double slash `//`, possibly preceded by any number of whitespace characters (spaces and/or tabs).
-
-   Those lines are ignored by the parser.
-   A comment can also be put at the end of another line. The part following the double slash will be ignored by the parser.
-
-2. **Unit declaration initiator**
-
-   Those lines are not indented and mark the start of a unit. They start with a special character, depending on the type of unit that is being declared. Those special characters are `%`, `@` and `~`.
-   This special character is then directly followed by a set of unicode characters surrounded by opening and closing square brackets (`[` and `]`).
-   This can in turn sometimes be followed by a text surrounded by parentheses.
-
-   We explain in the next subsection what units are and which different unit exist.
-
-3. **Unit declaration content**
-
-   They are the content of a unit declaration.
-   One declaration can have several lines of content. The indentation of those lines must be coherent. In other words, for a declaration to be valid, all its contents must be indented in the same way. Different indentations can be used for different declarations, even though this is not advised for clarity purposes.
-
-4. **Inclusion of another file**
-
-   Those lines tell the parser to include another file at this place. They begin with a pipe symbol `|` (no indentation allowed), followed by the path for the file. The path is relative to the template file on which the script was ran (i.e. the "master" file).
-
-   Each line defines a generation rule for the current unit being declaration. These rules will also be referred to as *templates*.
+1. **Empty lines and comments**: empty lines contain no characters; comment lines start with a double slash `//`. Both can be indented as you wish. Those lines will be ignored by the parser.
+2. **Unit declaration initiator**: they are unindented lines starting with a special character (`%`, `@` or `~` depending on the type of unit that is being declared). The special character is followed by a set of unicode characters surrounded by square brackets (`[` and `]`) and in some cases followed by another string surrounded by parentheses (`(` and `)`).
+3. **Unit declaration content**: those lines are the content of a unit declaration (which may be several lines long), and must be indented in a coherent way, i.e. all the contents of a declaration must be indented in the same way. Each of those line describe a generation rule for the declared unit, which we will call "rule" or "template".
+4. **Inclusion of another file**: they tell the parser to include a certain file in place of this line. They begin with a pipe symbol `|` (not indented) directly followed by the relative path of the file (relative with respect to the file on which the script is executed, that is, the "master" file).
 
 A template file thus conforms to the following skeleton:
 ```
