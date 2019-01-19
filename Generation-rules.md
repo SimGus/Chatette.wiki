@@ -13,10 +13,26 @@ There are different types of sub-rules, which are described in the following sec
 ## Words
 They are the simplest sub-rules there exist: the only thing they are able to generate is the word they represent.
 
-To put a word inside a rule, simply write it, separated from other sub-rules by whitespaces or special characters. If you want to use special characters, you will need to escape them using a backslash `\` (e.g. use `\;` instead of `;`).
+To put a word inside a rule, simply write it, separated from other sub-rules by whitespaces or special characters.
 A sequence of words will thus generate the same sequence.
 
 For example, the rule `hello` will generate the string `hello`, while the rule `I'm back`, made of 2 words (`I'm` and `back`), will generate `I'm back`.
+
+There are a certain number of special characters that are used to give information to the parser and generator. If you want to use one of those symbols as part of a word, you will need to escape them using a backslash `\` (e.g. use `\;` instead of `;`). The (single) backslashes will always be removed upon generation.
+Here is an exhaustive list of characters that should be escaped in order to be used inside a word:
+
+Character name | Symbol
+---------------|--------
+Semi-colon     | `;`
+Double slashes | `//`
+Square brackets| `[` and `]`
+Curly braces   | `{` and `}`
+Tilde          | `~`
+At sign        | `@`
+Percent symbol | `%`
+Backslash      | `\`
+
+If you're not sure whether a character should be escaped or not, escape it. The single backslash will always be removed upon generation.
 
 ## Word groups
 This kind of sub-rule simply allows to put words together. If no modifiers change the behavior of a word group, the generated string will be the same as the words that are in the word group.
@@ -25,6 +41,14 @@ A word group in a rule is simply denoted using square brackets `[` and `]` aroun
 For example, the sub-rule `[This is a word group]` will generate the string `This is a word group`; the rule `[word group] word [other word group]` will generate the string `word group word other word group`.
 
 Obviously, word groups are not useful unless we use modifiers to change their generation behavior. Modifiers are described here<!--TODO-->.
+
+Additionally to all the special characters that you couldn't use in words, certain other special characters should also be escaped in word groups:
+
+Character name | Symbol
+---------------|--------
+Ampersand      | `&`
+Question mark  | `?`
+Slash          | `/`
 
 ## Unit references
 This type of sub-rule represents a "call" to a unit defined somewhere else in the template file(s). This "call" asks the unit to generate some string of characters.
@@ -43,6 +67,13 @@ For example, if we defined the following unit:
 ```
 the sub-rule `~[chatbot]` will generate either `chatbot`, `chatterbot` or `bot`; the rule `Are you a ~[chatbot]?` will generate one of the following strings: `Are you a chatbot?`, `Are you a chatterbot?` or `Are you a bot?`
 (Note that for this last rule, `?` is actually considered a word since it is not part of unit reference.)
+
+Once again, several special characters should be escaped (additionally to those escaped for words and word group):
+
+Character name | Symbol
+---------------|--------
+Hashtag        | `#`
+Dollar sign    | `$`
 
 ## Choices
 The last type of sub-rule is choice. A choice is a set of sub-rules which will choose one and only one of them to generate upon generation.
@@ -64,7 +95,9 @@ and
 ```
 As you can see, choices don't need to be used to get a certain result. They are however very useful to prevent your template files from growing too large. An obvious disadvantage is readability.
 
+The special characters that should be escaped if you want to use them inside a choice are the same as those escaped within word groups.
+
 *****
 Except for simple words, all those sub-rules can have their generation behavior modified thanks to modifiers which are described here<!--TODO-->.
 
-You can also learn which types of units exist here<!--TODO-->.
+You can also learn which types of units exist [here](https://github.com/SimGus/Chatette/wiki/Units).
