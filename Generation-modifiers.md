@@ -26,6 +26,8 @@ For example, the rule `I don't like [world?WWII] war[ II?WWII].` generates `I do
 
 The constraints of which characters can be used within a modifier's name are the same than for a unit identifier.
 
+It is also important to add that naming the random generation modifier of a choice is **not allowed**.
+
 A last thing that can be customized with those modifiers is the probability that a sub-rule is generated (instead of the default 50/50 chances). This is customized by appending a slash `/` after the random generation modifier (and after its name if it has one), and a number which represents the probability (in percents) that the sub-rules gets generated. For example, `[test?/80]` will generate `test` 80% of the time and nothing 20% of the time.
 
 If you customize this for named random generation modifiers, only the probability for the very first sub-rule with that named modifier in the rule will be taken into account. `I don't like [world?WWII/70] war[ II?WWII/90].` will generate `I don't like world war II.` 70% of the time and `I don't like war.` the rest of the time.
