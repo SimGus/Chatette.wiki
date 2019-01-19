@@ -2,7 +2,7 @@ Welcome to the *Chatette* wiki!
 
 ***Disclaimer*: This wiki is currently a work-in-progress.**
 
-This wiki describes to things:
+This wiki describes two things:
 - how to use *Chatette*
 - the *Domain Specific Language* used to make its input templates
 
