@@ -11,6 +11,7 @@ Here is an exhaustive list of those special characters:
 Character name | Symbol
 ---------------|-------
 Question mark  | `?`
+Slash          | `/`
 Double slashes | `//`
 Semi-colon     | `;`
 Hashtag        | `#`
