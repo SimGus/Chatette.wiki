@@ -20,7 +20,7 @@ Ampersand      | `&`
 Square brackets| `[` and `]`
 Backslash      | `\`
 
-Other symbols (including whitespaces) should not be problematic if used in unit's names.
+Other symbols (including whitespaces) should not be problematic if used in unit's names. If you're not sure you can use a certain symbol, escape it. The single backslashes will always be removed upon generation.
 
 We will explain exhaustively which types of unit exist and what they are used for.
 
