@@ -20,7 +20,7 @@ Ampersand      | `&`
 Square brackets| `[` and `]`
 Backslash      | `\`
 
-Other symbols (including whitespaces) should not be problematic if used in unit's names
+Other symbols (including whitespaces) should not be problematic if used in unit's names.
 
 We will explain exhaustively which types of unit exist and what they are used for.
 
@@ -85,6 +85,8 @@ Note that you can achieve the same thing using a choice (see [generation rules](
    Chrome/Chromium
    //...
 ```
+
+If you want to use an equal sign `=` within your generation rule, you will need to escape it using backslash `\`, i.e. use `\=` instead of `=` if the generated string needs to include a `=`.
 
 Slots can be referenced in any rule, except if the rule is contained in a slot (or referenced within a slot's rule) since it doesn't make sense.
 
