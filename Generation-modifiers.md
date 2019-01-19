@@ -22,7 +22,13 @@ For example, the word group `[please?]` will generate either `please` or ``; the
 
 If several sub-rules should be randomly generated, but only each of them at the same time, you will need to use *named random generation modifiers*. Naming a random generation modifier is done by simply appending the name of the random generation to the question mark. Giving the same name to the random generation modifier of several sub-rules will make them all generate 50% of the time and each not generate the rest of the time, but never will one sub-rule generate and another one with the same modifier's name not generate.
 
-For example, 
+For example, the rule `I don't like [world?WWII] war[ II?WWII].` generates `I don't like war.` 50% of the time and `I don't like world war II.` the rest of the time. The name of the two random generation modifiers here is `WWII`. If those modifiers weren't given names (or if their names were different), the sentences `I don't like world war.` and `I don't like war II.` could have been generated, which is not what the template intented.
+
+The constraints of which characters can be used within a modifier's name are the same than for a unit identifier.
+
+A last thing that can be customized with those modifiers is the probability that a sub-rule is generated (instead of the default 50/50 chances). This is customized by appending a slash `/` after the random generation modifier (and after its name if it has one), and a number which represents the probability (in percents) that the sub-rules gets generated. For example, `[test?/80]` will generate `test` 80% of the time and nothing 20% of the time.
+
+If you customize this for named random generation modifiers, only the probability for the very first sub-rule with that named modifier in the rule will be taken into account. `I don't like [world?WWII/70] war[ II?WWII/90].` will generate `I don't like world war II.` 70% of the time and `I don't like war.` the rest of the time.
 
 # Modifiers for unit declarations only
 
