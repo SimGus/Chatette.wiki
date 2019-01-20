@@ -21,5 +21,5 @@ It is available to be downloaded and installed on [PyPI](https://pypi.org/projec
   - [Units](https://github.com/SimGus/Chatette/wiki/Units)
   - [Generation modifiers](https://github.com/SimGus/Chatette/wiki/Generation-modifiers)
   - [Files organization](https://github.com/SimGus/Chatette/wiki/Files-organization)
-  - [Illustrative example](https://github.com/SimGus/Chatette/wiki/Illustrative-examples)
+  - [Illustrative examples](https://github.com/SimGus/Chatette/wiki/Illustrative-examples)
 - [Command line interface](https://github.com/SimGus/Chatette/wiki/Command-line-interface)
