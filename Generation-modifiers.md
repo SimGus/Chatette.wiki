@@ -74,3 +74,20 @@ Note that using simply the reference `~[greetings]` will generate `Hi $NAME` or 
 The naming rules that apply for the argument's names are the same than those that apply to units identifiers.
 
 # Modifiers for both
+We will describe here all the modifiers that can be used both on a unit declaration and on a sub-rules (except for simple words). Those modifiers can thus in the first case change the generation behavior of a reference referring to a unit which has one of those modifiers or change the generation behavior of the generator that is dealing with an intent which has one of those modifiers, and in the latter case, they can change the generation behavior of a sub-rule that has one of those modifiers.
+
+We will now make an exhaustive list of those modifiers
+
+## Case generation
+This modifier allows us to tell the generator that a certain sub-rule or a unit can be generated with a leading lower case letter or a leading upper case letter, and this chosen at random. If this modifier is used, the case of the leading letter of the sub-rule or unit declaration is not important.
+
+This modifier is denoted by putting an ampersand `&` right after the opening bracket of the sub-rule or the unit declaration initiator.
+
+For example, the word group `[&hello]` will generate `hello` 50% of the time and `Hello` the rest of the time.
+If we define the following slot:
+```
+@[&doctor]
+   doctor
+   Dr.
+```
+using the reference `@[doctor]` will generate `doctor` 25% of the time, `Doctor` 25% of the time, `dr.` 25% of the time and `Dr.` 25% of the time (because of the ampersand in the first line of the declaration). Note that if we didn't have this modifier for this slot (hence, if the ampersand wasn't there), we could have the same strings generated using the reference `@[&doctor]`, while `@[doctor]` would have generated `doctor` 50% of the time and `Dr.` the rest of the time.
