@@ -20,4 +20,5 @@ After the program has been executed on correct template files, output files shou
 
 *****
 If you read this wiki in order, you should now be able to make your own template files.
-You can find some illustrative examples on [this page](https://github.com/SimGus/Chatette/wiki/Illustrative-examples) or [in the repository](https://github.com/SimGus/Chatette/tree/master/examples).
+
+You can find some illustrative examples on [this page](https://github.com/SimGus/Chatette/wiki/Illustrative-examples) or [in the repository](https://github.com/SimGus/Chatette/tree/master/examples), and learn about the command line interface of the program [here](https://github.com/SimGus/Chatette/wiki/Command-line-interface).
