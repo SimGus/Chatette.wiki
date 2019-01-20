@@ -76,7 +76,7 @@ Hashtag        | `#`
 Dollar sign    | `$`
 
 ## Choices
-The last type of sub-rule is choice. A choice is a set of sub-rules which will choose one and only one of them to generate upon generation.
+The last type of sub-rule is choice. A choice is a set of sub-rules which will choose one and only one of them to generate upon generation. This being said, it is currently not supported to put a choice directly inside another choice. All other sub-rules can be put in choices.
 
 A choice is denoted with curly braces `{` and `}` enclosing the whole choice, each of its sub-rules being separated by slashes `/`.
 
