@@ -91,3 +91,8 @@ If we define the following slot:
    Dr.
 ```
 using the reference `@[doctor]` will generate `doctor` 25% of the time, `Doctor` 25% of the time, `dr.` 25% of the time and `Dr.` 25% of the time (because of the ampersand in the first line of the declaration). Note that if we didn't have this modifier for this slot (hence, if the ampersand wasn't there), we could have the same strings generated using the reference `@[&doctor]`, while `@[doctor]` would have generated `doctor` 50% of the time and `Dr.` the rest of the time.
+
+*****
+If you read this wiki in order, you should now be able to make your own template files.
+
+You can find two illustrative examples here<!--TODO-->, and learn about the command line interface of the program [here](https://github.com/SimGus/Chatette/wiki/Command-line-interface).
