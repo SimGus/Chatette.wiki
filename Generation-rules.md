@@ -40,7 +40,7 @@ This kind of sub-rule simply allows to put words together. If no modifiers chang
 A word group in a rule is simply denoted using square brackets `[` and `]` around the words that make up the group.
 For example, the sub-rule `[This is a word group]` will generate the string `This is a word group`; the rule `[word group] word [other word group]` will generate the string `word group word other word group`.
 
-Obviously, word groups are not useful unless we use modifiers to change their generation behavior. Modifiers are described here<!--TODO-->.
+Obviously, word groups are not useful unless we use modifiers to change their generation behavior. Modifiers are described [here](https://github.com/SimGus/Chatette/wiki/Generation-modifiers).
 
 Additionally to all the special characters that you couldn't use in words, certain other special characters should also be escaped in word groups:
 
@@ -98,6 +98,6 @@ As you can see, choices don't need to be used to get a certain result. They are 
 The special characters that should be escaped if you want to use them inside a choice are the same as those escaped within word groups.
 
 *****
-Except for simple words, all those sub-rules can have their generation behavior modified thanks to modifiers which are described here<!--TODO-->.
+Except for simple words, all those sub-rules can have their generation behavior modified thanks to modifiers which are described [here](https://github.com/SimGus/Chatette/wiki/Generation-modifiers).
 
 You can also learn which types of units exist [here](https://github.com/SimGus/Chatette/wiki/Units).
