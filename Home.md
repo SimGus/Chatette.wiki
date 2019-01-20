@@ -20,4 +20,5 @@ It is available to be downloaded and installed on [PyPI](https://pypi.org/projec
   - [Generation rules](https://github.com/SimGus/Chatette/wiki/Generation-rules)
   - [Units](https://github.com/SimGus/Chatette/wiki/Units)
   - [Generation modifiers](https://github.com/SimGus/Chatette/wiki/Generation-modifiers)
+  - Illustrative example
 - [Command line interface](https://github.com/SimGus/Chatette/wiki/Command-line-interface)
