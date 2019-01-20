@@ -15,6 +15,8 @@ It is worth noting that it is even possible to include files into included files
 As explained earlier, a file is included by using an unindented line that starts with a pipe symbol `|` and is followed by the path to the included file relative to the master file.
 E.g. `|included/included-file.chatette`.
 
+A usual way of organizing files is to have the intents inside the master file, and other files for aliases and slots (or even several files for aliases that belong together and several files for slots that belong together).
+
 # Output file(s)
 After the program has been executed on correct template files, output files should have been generated. The outputs will be placed by default in a directory called  `output` (unless you specified otherwise). The training examples will be in a sub-directory called `train`, while the testing examples (if any) will be found in a sub-directory called `test`. If there are more than 10'000 training examples (resp. test examples), several output files will be created, each containing at most 10'000 examples. Those files will be named `output.X.json` (or `.jsonl` with the `jsonl` adapter), where `X` is a number.
 
