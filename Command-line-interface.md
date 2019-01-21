@@ -4,7 +4,19 @@ This page will thoroughly present the command line interface of *Chatette*.
 *Chatette* is available for both Python 2.7 and 3.x (>=3.3).
 In all the commands shown below, we use `python` as an interpreter. Depending on your operating system and particular settings, this command can run any version of Python. Some operating systems use `python3` to directly refer to Python 3.x.
 
-# Executing *Chatette*
+## Installation
+As explained in the [readme](https://github.com/SimGus/Chatette/blob/dev/README.md), you can install this program from [PyPI](https://pypi.org/project/chatette) using the following command:
+```sh
+pip install chatette
+```
+
+Alternatively, you can clone this repository and install the requirements using `pip`:
+```sh
+pip install -r requirements/common.txt
+```
+You will then be able to use the other commands presented here by going to the root directory of the project.
+
+# Execute *Chatette*
 To execute the script on a template file, you can run the following command:
 ```sh
 python -m chatette <path-to-template-file>
