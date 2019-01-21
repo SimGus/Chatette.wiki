@@ -134,7 +134,7 @@ In the following output files, each line represents an example sentence, with th
 As you can see, there is no example sentence that is both in the training and the test dataset.
 
 # Complicated example
-This example is the same as before, but with several things added so that it uses all the functionalities described in the wiki.
+This example is the same as before, but with several things added so that it uses all the functionalities described in the wiki. This example can also be found [in the repository](https://github.com/SimGus/Chatette/tree/dev/examples/complex/airport).
 
 ## Template files
 *File: **master.chatette***
