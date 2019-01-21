@@ -149,7 +149,7 @@ To run *Chatette* on a template file, simply run the following command:
 ```sh
 python -m chatette <path-to-template-file>
 ```
-The generated examples will be put in a newly created file in `output/training/output.json` (or several files in the same folder if the output is really large). If you want the output to be put somewhere else, run the following command:
+The generated examples will be put in a newly created file in `output/train/output.json` (or several files in the same folder if the output is really large). If you want the output to be put somewhere else, run the following command:
 ```sh
 python -m chatette <path-to-template-file> -o <path-to-output-directory>
 ```
