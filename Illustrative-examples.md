@@ -134,6 +134,173 @@ In the following output files, each line represents an example sentence, with th
 As you can see, there is no example sentence that is both in the training and the test dataset.
 
 # Complicated example
+This example is the same as before, but with several things added so that it uses all the functionalities described in the wiki.
+
 ## Template files
+*File: **master.chatette***
+```
+// Flight booking sentences
+%[&help]('train': '4', 'test': '2')
+    ~[i need?] ~[help#noun] [please?]
+    ~[help#verb] ~[me] [please?]
+    ~[can you] ~[help#verb] ~[me] [please?][\??]
+    what ~[things?] ~[can you] {do/help ~[me] with}[\??]
+
+%[&book](training:12, testing:4)
+    ~[i need?polite] [to?polite] ~[book] a flight ~[from airport?] ~[to airport] @[departure-time?] [please?]
+    ~[can you] ~[book] a flight [for?for me] ~[me?for me] ~[from airport?] ~[to airport] [please?][\??]
+    
+%[&number-tickets](train : 4)
+    ~[this] ~[be] ~[for nb people][.?]
+    
+%[&thank](2)
+    Thank you
+    Thanks [a lot?]
+
+|aliases.chatette
+|slots/cities.chatette
+|slots/departure-times.chatette
+|slots/nb-people.chatette
+
+```
+
+*File: **aliases.chatette***
+```
+~[help#verb]
+   help
+   aid
+   assist
+~[help#noun]
+    help
+    aid
+    
+~[me]
+    {me/us}
+   
+~[i need]
+    [&i]{'d/ would?} {need/want}
+    [&i]{'d/ would} like
+
+~[can you]
+    can you
+    could you
+    would you [be so kind and?]
+    
+~[things]
+    {kind of/type of} {things/stuff}
+    
+    
+~[book]
+    book
+    register
+    
+~[from airport]
+    from @[source-airport]
+~[to airport]
+    [to go?] to @[source-airport]
+    
+
+~[this]
+    this
+    that
+    it
+    
+~[be]
+    is
+    {will/would} be
+    
+~[for nb people]
+    for {@[nb-people$one]/@[nb-people$1]}
+    
+```
+
+*File: **slots/cities.chatette***
+```
+// Lists of cities that are available as source airports and destination airports
+@[source-airport]
+    Brussels
+    Paris
+    Amsterdam
+    
+@[destination-airport]
+    Paris
+    Amsterdam
+    London
+    Edinburgh
+    Berlin
+    
+```
+
+*File: **slots/departure-time***
+```
+// Possible departure times for a flight
+@[departure-time]
+    today
+    now = today
+    tomorrow
+    
+```
+
+*File: **slots/nb-people.chatette***
+```
+// Slot for the number of people to book a flight for
+// This slot uses arguments
+@[nb-people]
+    {~[nb$1]/~[nb$one]} person = 1
+    {~[nb$2]/~[nb$two]} people = 2
+    {~[nb$3]/~[nb$three]} people = 3
+    {~[nb$4]/~[nb$four]} people = 4
+    {~[nb$5]/~[nb$five]} people = 5
+    {~[nb$6]/~[nb$six]} people = 6
+    
+~[nb$NB]
+    exactly $NB
+    precisely $NB
+    $NB
+
+```
+
+In this last file, you can see a quite simple use of an argument in an alias.
 
 ## Output file(s)
+As before, those are the results using the `jsonl` adapter (one example sentence per line).
+
+*File: **output/train/output.jsonl***
+```
+{"entities": [{"slot-name": "source-airport", "text": "Paris", "value": "Paris"}], "name": "book", "text": "Would you book a flight for us to go to Paris please?"}
+{"entities": [{"slot-name": "source-airport", "text": "Paris", "value": "Paris"}], "name": "book", "text": "Can you book a flight for me to Paris"}
+{"entities": [{"slot-name": "source-airport", "text": "Amsterdam", "value": "Amsterdam"}, {"slot-name": "source-airport", "text": "Amsterdam", "value": "Amsterdam"}], "name": "book", "text": "Can you book a flight from Amsterdam to go to Amsterdam please?"}
+{"entities": [{"slot-name": "source-airport", "text": "Amsterdam", "value": "Amsterdam"}], "name": "book", "text": "Book a flight to go to Amsterdam"}
+{"entities": [{"slot-name": "source-airport", "text": "Paris", "value": "Paris"}], "name": "book", "text": "could you book a flight for me to go to Paris"}
+{"entities": [{"slot-name": "source-airport", "text": "Paris", "value": "Paris"}], "name": "book", "text": "I'd like to register a flight to go to Paris please"}
+{"entities": [{"slot-name": "source-airport", "text": "Brussels", "value": "Brussels"}], "name": "book", "text": "Can you register a flight to Brussels please?"}
+{"entities": [{"slot-name": "source-airport", "text": "Amsterdam", "value": "Amsterdam"}, {"slot-name": "source-airport", "text": "Amsterdam", "value": "Amsterdam"}], "name": "book", "text": "can you register a flight from Amsterdam to Amsterdam please?"}
+{"entities": [{"slot-name": "source-airport", "text": "Brussels", "value": "Brussels"}], "name": "book", "text": "I would like to register a flight to go to Brussels please"}
+{"entities": [{"slot-name": "source-airport", "text": "Paris", "value": "Paris"}, {"slot-name": "source-airport", "text": "Amsterdam", "value": "Amsterdam"}, {"slot-name": "departure-time", "text": "tomorrow", "value": "tomorrow"}], "name": "book", "text": "register a flight from Paris to Amsterdam tomorrow"}
+{"entities": [{"slot-name": "source-airport", "text": "Amsterdam", "value": "Amsterdam"}, {"slot-name": "source-airport", "text": "Paris", "value": "Paris"}], "name": "book", "text": "could you register a flight for us from Amsterdam to go to Paris"}
+{"entities": [{"slot-name": "source-airport", "text": "Paris", "value": "Paris"}, {"slot-name": "source-airport", "text": "Paris", "value": "Paris"}, {"slot-name": "departure-time", "text": "tomorrow", "value": "tomorrow"}], "name": "book", "text": "Register a flight from Paris to Paris tomorrow"}
+{"entities": [], "name": "help", "text": "Help us"}
+{"entities": [], "name": "help", "text": "I'd like help please"}
+{"entities": [], "name": "help", "text": "assist me"}
+{"entities": [], "name": "help", "text": "Would you help us please?"}
+{"entities": [], "name": "thank", "text": "Thanks"}
+{"entities": [], "name": "thank", "text": "Thanks a lot"}
+{"entities": [{"slot-name": "nb-people", "text": "6 people", "value": "6"}], "name": "number-tickets", "text": "it will be for 6 people."}
+{"entities": [{"slot-name": "nb-people", "text": "3 people", "value": "3"}], "name": "number-tickets", "text": "That would be for 3 people"}
+{"entities": [{"slot-name": "nb-people", "text": "precisely two people", "value": "2"}], "name": "number-tickets", "text": "it will be for precisely two people."}
+{"entities": [{"slot-name": "nb-people", "text": "two people", "value": "2"}], "name": "number-tickets", "text": "It will be for two people."}
+```
+
+*File: **output/test/output.jsonl***
+```
+{"entities": [{"slot-name": "source-airport", "text": "Paris", "value": "Paris"}, {"slot-name": "departure-time", "text": "tomorrow", "value": "tomorrow"}], "name": "book", "text": "register a flight to Paris tomorrow please"}
+{"entities": [{"slot-name": "source-airport", "text": "Brussels", "value": "Brussels"}, {"slot-name": "departure-time", "text": "tomorrow", "value": "tomorrow"}], "name": "book", "text": "book a flight to Brussels tomorrow please"}
+{"entities": [{"slot-name": "source-airport", "text": "Paris", "value": "Paris"}, {"slot-name": "source-airport", "text": "Brussels", "value": "Brussels"}, {"slot-name": "departure-time", "text": "tomorrow", "value": "tomorrow"}], "name": "book", "text": "register a flight from Paris to Brussels tomorrow please"}
+{"entities": [{"slot-name": "source-airport", "text": "Amsterdam", "value": "Amsterdam"}, {"slot-name": "source-airport", "text": "Brussels", "value": "Brussels"}], "name": "book", "text": "can you book a flight from Amsterdam to Brussels"}
+{"entities": [], "name": "help", "text": "could you assist me please?"}
+{"entities": [], "name": "help", "text": "can you aid me"}
+```
+
+*****
+You should now be able to make your own templates.
+You can learn more about the command line interface of the program [here](https://github.com/SimGus/Chatette/wiki/Command-line-interface).
