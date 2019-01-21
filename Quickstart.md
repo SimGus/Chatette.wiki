@@ -55,26 +55,47 @@ Word group    | `[other test]`| `other test`
 Unit reference| `~[alias]`    | *Depends on the unit declaration labelled `alias`*
 Choice        | `{choice1/choice two/[third choice]/longer choice [very long]}` | `choice1`, `choice two`, `third choice` or `longer choice very long`
 
+It is worth noting that you can specify one and only one rule per line, and that no rule can span several lines.
+
 ## Units
-A unit is a set of generation rules which can be used in other rules by referring to them.
-To be able to refer to a unit, it must have been defined somewhere in the file(s) being used as templates (not necessarily before it is used).
+A unit is a set of generation rules which can be used in other rules by referring to them. Upon generation (i.e. when the generator asks a unit declaration to generate a string), a rule is chosen at random inside its set of rules and generates the string.
+
+To be able to refer to a unit, it must have been defined somewhere in the template file(s) (not necessarily before it is used).
 A unit definition is made of 2 parts:
 - a declaration, on one line
-- a content, on one or several lines (cf. above)
+- a set of rules, on one or several lines (cf. above)
 
-The declaration line contains information about the unit that is being defined. Some of this information is mandatory and should always be present in the declaration, while other pieces of information are optional.
-
+The declaration line contains information about the unit that is being defined.
 The mandatory information in the declarations is:
-- the type of unit being declared, which is noted by which special character the line starts,
-- a name (as a string) to refer to this unit, which can contain any characters (including whitespaces) except special characters (unless they are escaped using a backslash `\`).
+- the type of unit being declared, denoted with a special character the line starts with,
+- a name to refer to this particular unit, which is a string containing any characters (including whitespaces) except special characters (unless they are escaped using a backslash `\`).
+
+Here are all the characters that should be escaped if you want to use them in a unit identifier (i.e. use `\;` instead of `,`): `?`, `;`, `/`, `//`, `#`, `$`, `&`, `[` and `]`.
 
 The optional information and how to declare it will be discussed below.
 
-Upon generation (i.e. when the generator asks a unit declaration to generate a string), a rule is chosen at random inside its set of rules and generates the string.
-
 ### Types of units
+#### Alias
+An alias simply represents a set of generation rules, which can be used within other rules. An alias could for example be a list of synonyms that can be used interchangeably in generated examples.
+
+Here is an example of a simple alias definition:
+```
+~[FOSS]
+   FOSS
+   Free and Open-Source Software
+   free and open-source software
+   libre software
+```
+
+Referring to this example inside another rule would thus for instance be done the following way:
+```
+I like ~[FOSS] a lot
+```
+where `I`, `like`, `a` and `lot` are each sub-rules of type *word* and `~[FOSS]` is an alias reference.
+This specific example would generate `I like FOSS a lot` 25% of the time, `I like Free and Open-Source Software a lot` 25% of the time, `I like free and open-source software a lot` 25% of the time and `I like libre software` the rest of the time.
+
 #### Intent
-Intents are entry points of the generator in the template file, which means there must be at least one intent in the template file(s) in order to have a non-empty example generation.
+Intents are entry points of the generator in the template file, which means there must be at least one intent in the template file(s) in order to have a non-empty example generation. If you refer to one of them in a rule, they will behave as aliases.
 
 Defining an intent comes down to saying:
 > I want *Chatette* to generate *X* examples denoted as having the intent *Y*.
@@ -89,22 +110,7 @@ Here is an example of a simple intent definition:
    Hi!
 ```
 
-#### Alias
-An alias simply represents a set of generation rules, which can be used within other rules. An alias could for example be a list of synonyms that can be used interchangeably in generated examples.
-
-Here is an example of a simple alias definition:
-```
-~[FOSS]
-   FOSS
-   Free and Open-Source Software
-   free and open-source software
-   libre and open-source software
-```
-
-Referring to this example inside another rule would thus for instance be done the following way:
-```
-I like ~[FOSS] a lot
-```
+After generation, you will find two of the three strings generated in the output file.
 
 #### Slot
 A slot in a generation rule represents what *Rasa NLU* calls an entity, i.e. a finite set of values for a particular variable for which different values mean different things.
@@ -123,6 +129,7 @@ Referring to this slot in other rules would for instance be done as follows:
 ```
 I use @[operating system].
 ```
+which will generate `I use Linux.` 25% of the time, `I use Windows` 25% of the time, `I use macOS.` 25% of the time and `I use FreeBSD/OpenBSD` the rest of the time. In the output file, all the parts of the generated sentences that were generated by a reference to this slot will be marked as belonging to an entity called `operating system`.
 
 ### Modifiers
 For both unit declarations and references, we can add modifiers to change the behavior of the generator when it encounters the declaration or reference.
