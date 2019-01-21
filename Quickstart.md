@@ -55,7 +55,7 @@ Word group    | `[other test]`| `other test`
 Unit reference| `~[alias]`    | *Depends on the unit declaration labelled `alias`*
 Choice        | `{choice1/choice two/[third choice]/longer choice [very long]}` | `choice1`, `choice two`, `third choice` or `longer choice very long`
 
-It is worth noting that you can specify one and only one rule per line, and that no rule can span several lines.
+Note that you can specify one and only one rule per line, and that no rule can span several lines.
 
 ## Units
 A unit is a set of generation rules which can be used in other rules by referring to them. Upon generation (i.e. when the generator asks a unit declaration to generate a string), a rule is chosen at random inside its set of rules and generates the string.
@@ -144,7 +144,7 @@ We will describe the most useful ones in this section. Other ones exist and are 
 #### Usable only with declarations
 - **Variation naming**: adding a hashtag followed by a certain name tells the parser that you are making a flavor of a unit. This unit flavor can be referenced in rules as a normal unit, but you can also reference the unit without flavor, which will refer to all the flavors of that unit. It is usually done to make a singular and a plural flavor of the same alias, and use the unit without flavor in places where singular or plural doesn't matter.
 
-# Executing *Chatette*
+# *Chatette* execution
 To run *Chatette* on a template file, simply run the following command:
 ```sh
 python -m chatette <path-to-template-file>
