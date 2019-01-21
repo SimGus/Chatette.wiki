@@ -144,7 +144,7 @@ This example is the same as before, but with several things added so that it use
     ~[i need?] ~[help#noun] [please?]
     ~[help#verb] ~[me] [please?]
     ~[can you] ~[help#verb] ~[me] [please?][\??]
-    what ~[things?] ~[can you] {do/help ~[me] with}[\??]
+    what ~[thing] ~[can you] {do/help ~[me] with}[\??]
 
 %[&book](training:12, testing:4)
     ~[i need?polite] [to?polite] ~[book] a flight ~[from airport?] ~[to airport] @[departure-time?] [please?]
@@ -163,6 +163,8 @@ This example is the same as before, but with several things added so that it use
 |slots/nb-people.chatette
 
 ```
+
+As you can see, the last rule in the intent `help` uses a reference to an alias called `thing`. However, this alias is defined once with flavor `singular` and once with `plural`. As no variation is specified here, the generator will select either of them.
 
 *File: **aliases.chatette***
 ```
@@ -186,7 +188,9 @@ This example is the same as before, but with several things added so that it use
     could you
     would you [be so kind and?]
     
-~[things]
+~[thing#singular]
+    {thing/stuff}
+~[thing#plural]
     {kind of/type of} {things/stuff}
     
     
