@@ -22,6 +22,8 @@ A template file is made up of lines of text. Each line of the file can be one of
    Those lines are ignored by the parser.
    Note that a comment can also be put at the end of another line. This doesn't make the line a *comment line*, simply the part following the double slash will be ignored by the parser.
 
+   There also exist a *deprecated* way to make comments, using a semi-colon `;`. This shouldn't be used anymore but will still work anyway and print a warning on the standard output. If you want to use a semi-colon in your templates (and not a comment), use `\;` instead of `;`.
+
 2. **Unit declaration opener**
 
    Those lines are not indented and mark the start of a unit. They start with a special character, depending on the type of unit that is being declared. Those special characters are `%`, `@` and `~`.
