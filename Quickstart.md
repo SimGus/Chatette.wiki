@@ -47,6 +47,7 @@ Here is an exhaustive list of the types of sub-rules that exist and what they do
 - a **choice** is made of different sequences of sub-rules separated by slashes `/`, the whole surrounded by curly braces `{` and `}`. It tells the generator to choose one of the rules within the choice as the generated string. It is forbidden to use a choice within a choice.
 
 Here are examples of such sub-rules and what they could generate:
+
 Sub-rule type | Sub-rule      | Possible generated string(s)
 --------------|---------------|------------------------------
 Word          | `test`        | `test`
