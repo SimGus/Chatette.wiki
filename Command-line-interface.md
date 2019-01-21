@@ -10,7 +10,7 @@ As explained in the [readme](https://github.com/SimGus/Chatette/blob/dev/README.
 pip install chatette
 ```
 
-Alternatively, you can clone this repository and install the requirements using `pip`:
+*Alternatively*, you can clone this repository and install the requirements using `pip`:
 ```sh
 pip install -r requirements/common.txt
 ```
