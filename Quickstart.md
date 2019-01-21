@@ -1,24 +1,25 @@
 In this guide, we will summarize the use of *Chatette* to generate examples from a set of templates.
 
 # Required steps
-In order to use *Chatette*, you will first need to install it.
-You can either install it from [PyPI](https://pypi.org/project/chatette/) or clone the [github repository](https://github.com/SimGus/Chatette/). Refer to the [README](https://github.com/SimGus/Chatette/blob/master/README.md) if you need more information to do that.
+In order to use *Chatette*, you will first need to install it (either from [PyPI](https://pypi.org/project/chatette/) or by cloning the [github repository](https://github.com/SimGus/Chatette/)). Refer to the [README](https://github.com/SimGus/Chatette/blob/master/README.md) or the [command line interface page](https://github.com/SimGus/Chatette/wiki/Command-line-interface) for more information.
 
 Then, you will need to write one or several template files, that will be parsed and interpreted by *Chatette*.
 
 Finally, you will want to run *Chatette* onto those files to generate output file(s) which will contain a set of examples corresponding to the descriptions provided in the template files.
 If you need custom or more powerful capabilities, you can use parts of the *Chatette* module within your own Python programs.
 
-This page will quickly describe how to do each step (except for the use of parts in your own scripts). A more complete documentation for each of those steps is available in this wiki.
+This page will quickly describe how to do each step (except using parts in your own scripts). A more complete documentation for each of those steps is available in this wiki.
 
-# Writing template files
-A template file is simply a file containing text written in a certain format in your file system. Even though all the examples you will find in this repository are in file ending with `.chatette`, a specific file extension is not mandatory.
+# Syntax of the template files
+A template file is simply a file on your file system containing text in a certain format. Even though all the examples in this repository end in `.chatette`, a specific file extension is not mandatory.
+
+A template file contains a set of unit declarations, which are themselves sets of generation rules (also called *templates*).
 
 Each line of the file can be one of 4 types:
-1. **Empty lines and comments**: empty lines contain no characters; comment lines start with a double slash `//`. Both can be indented as you wish. Those lines will be ignored by the parser.
+1. **Empty lines and comments**: empty lines contain no characters; comment lines start with a double slash `//`. Both can be indented as you wish. Those lines will be ignored by the parser. Any string that follows a (unescaped) `//` will actually be ignored.
 2. **Unit declaration initiator**: they are unindented lines starting with a special character (`%`, `@` or `~` depending on the type of unit that is being declared). The special character is followed by a set of unicode characters surrounded by square brackets (`[` and `]`) and in some cases followed by another string surrounded by parentheses (`(` and `)`).
 3. **Unit declaration content**: those lines are the content of a unit declaration (which may be several lines long), and must be indented in a coherent way, i.e. all the contents of a declaration must be indented in the same way. Each of those line describe a generation rule for the declared unit, which we will call "rule" or "template".
-4. **Inclusion of another file**: they tell the parser to include a certain file in place of this line. They begin with a pipe symbol `|` (not indented) directly followed by the relative path of the file (relative with respect to the file on which the script is executed, that is, the "master" file).
+4. **Inclusion of another file**: they tell the parser to include a certain file in place of this line. They begin with a pipe symbol `|` (not indented) directly followed by the file path (relative to the file which the script is executed on, that is, the "master" file).
 
 A template file thus conforms to the following skeleton:
 ```
