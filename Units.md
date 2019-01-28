@@ -87,6 +87,8 @@ Note that you can achieve the same thing using a choice (see [generation rules](
    //...
 ```
 
+If you use the special value `/` for a rule (e.g. `Firefox = /`), the value of the slot if this rule gets selected will be the "name" of the first sub-rule in the rule (even if it doesn't generate anything). This "name" is the word itself for a word, the string of words in a word group and the name of the unit for a unit reference. For a choice, this "name" is the string inside the curly braces without the modifiers. Therefore, the rule `~[this] is a rule = /` inside a slot definition would generate the text `this is a rule` (for example) and would have the value `this`.
+
 If you want to use an equal sign `=` within your generation rule, you will need to escape it using backslash `\`, i.e. use `\=` instead of `=` if the generated string needs to include a `=`.
 
 Slots can be referenced in any rule, except if the rule is contained in a slot (or referenced within a slot's rule) since it doesn't make sense.
