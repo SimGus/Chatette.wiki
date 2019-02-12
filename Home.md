@@ -8,7 +8,7 @@ It is **strongly** advised to know what *Natural Language Understanding* is or t
 
 # Introduction
 *Chatette* is a Python package intended to developers of chatbots and other NLP tasks.
-This script is able to generate a large number of examples from a smaller description of their contents, i.e. templates, and this, in a completely custom way.
+This script is able to generate a large number of examples from a smaller description of their contents, i.e. templates, and this, in a completely custom way. Its primary objective is to produce example sentences for *Rasa NLU*.
 
 It is available to be downloaded and installed on [PyPI](https://pypi.org/project/chatette) or [GitHub](https://github.com/SimGus/Chatette).
 
