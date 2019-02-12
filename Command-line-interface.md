@@ -14,6 +14,10 @@ pip install chatette
 ```sh
 pip install -r requirements/common.txt
 ```
+You can then install the project (as an editable package) using pip, by executing the following command from the directory `Chatette/chatette/`:
+```sh
+pip install -e .
+```
 You will then be able to use the other commands presented here by going to the root directory of the project.
 
 # Execute *Chatette*
