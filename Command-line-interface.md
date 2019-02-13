@@ -96,6 +96,7 @@ Here is an exhaustive list of the commands that are currently available:
    If we add a number at the end of one of those commands (separated from the command by a whitespace), we ask to limit the answer to X strings (selected randomly from the possible strings). If X is larger than the number of possible strings, the command simply returns all the possible strings.
    
 - `generate <adapter> alias "<alias-name>"` generates all possible examples and formats them using adapter `<adapter>`. Similar commands for slots and intents exist. Again, appending a number at the end of the command limits the number of examples generated.
+  As for the command `examples`, you can add a number at the end of the command (separated from it by a whitespace) to limit the number of examples to be generated.
 
   Two adapters currently exist: `rasa` and `jsonl`.
   
