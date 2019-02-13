@@ -121,6 +121,8 @@ Here is an exhaustive list of the commands that are currently available:
 
 - `execute "<path-to-file>"` will read the file `<path-to-file>` and execute all the commands that are inside it sequentially. The commands and results will be printed on the command line as those executions are made, unless this command or each command in the file are redirected. The commands in the file should be separated by newlines (thus, one command per line). Lines starting with `//` are ignored.
 
+  The execution of a file stops as soon as an `exit` command is executed from the file or when the file has been entirely read.
+
   Chatette can also directly read the commands from this file by calling the script with:
   ```bash
   python -m chatette <path-to-template-file> -I <path-to-command-file>
