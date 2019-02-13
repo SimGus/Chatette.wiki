@@ -79,7 +79,7 @@ Here is an exhaustive list of the commands that are currently available:
 
 - `stats` will display statistics about the parsed file(s), namely the number of parsed files, defined units, aliases, slots and intents.
 
-- `parse <file-path>` will parse the file at `<file-path>` (relatively to the master template file).
+- `parse <file-path>` will parse the file at `<file-path>` (relatively to the directory the program is executed from).
 
 - `exist alias "<alias-name>"` will ask the program if an alias named `<alias-name>` was parsed. The program will give information about the alias (namely its name, modifiers and number of rules) if it does and say it doesn't exist otherwise. The same kind of commands exist for slots and intents: `exist slot "<slot-name>"` and `exist intent "<intent-name>"`.
 
