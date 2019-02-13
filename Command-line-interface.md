@@ -35,7 +35,7 @@ Several flags can be used with this command:
 - `-a` or `--adapter` followed by the name of an adapter, allows to change the format of the generated examples. 2 adapters are currently available: `jsonl` and `rasa`. They are described in the next section.
 
 ## Adapters
-The `jsonl` adapter writes the output to two files: one of them contains the generated examples and has the extension `.jsonl`, the other contains the lists of synonyms and is named `synonyms.json`. The examples are written as their internal representation using a JSON formatting with few recurrence in data, in a `.jsonl` file.
+The `jsonl` adapter writes the output to two files: one of them contains the generated examples and has the extension `.jsonl`, the other contains the lists of synonyms and is named `synonyms.json`. The examples are written as their internal representation using a JSON formatting with few recurrence in data, in a `.jsonl` file. If no synonyms exist, the file `synonyms.json` isn't created.
 
 The `rasa` adapter makes a `.json` file which can be directly fed to *Rasa NLU*: it contains the generated examples and lists of example in the JSON formatting that *Rasa NLU* uses.
 
