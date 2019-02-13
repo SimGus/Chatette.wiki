@@ -132,7 +132,7 @@ Here is an exhaustive list of the commands that are currently available:
   python -m chatette <path-to-template-file> --interactive-commands-file <path-to-command-file>
   ```
 
-  The option `-i` or `--interactive` may be added, but will result in the same behavior.
+  Adding the option `-i` or `--interactive` has no effect in this case.
 
   The interactive mode is entered after all the commands in the file have been executed,
   unless an `exit` command is executed in the file (the script is stopped immediately).
