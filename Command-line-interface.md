@@ -66,6 +66,8 @@ Chatette v1.4.0 running in *interactive mode*.
 
 It is possible that arrow keys don't work in this prompt depending on which terminal emulator you use.
 
+Note that those functionalities are subject to change. In particular, the layout of command outputs may very well change between versions of the program.
+
 ## Commands
 There, several commands can be ran.
 All commands start with a word that correspond to the specific operation to be executed.
@@ -144,7 +146,9 @@ Moreover, in all those commands, you can replace the keyword `alias`, `slot` and
 ### Unit names
 When selecting a unit in most of the commands presented above, you need to provide the name of a unit. If you are talking about a specific unit, simply use the syntax `"<unit-name>"` where the name of the unit is surrounded with double quotes.
 
-Alternatively, you can use regexes in all those commands, in the following way `/regex/flags` (no double quotes) where `regex` is the regex (defined as it should be to work with the package `re` in Python) and `flags` can be any (and as many as you want) of the following:
+For some of the commands presented earlier, you can precise the variation you are talking about using the same syntax as in template files, that is `"<unit-name>#<variation-name>"`. This syntax is usable with the following commands: `exist`, `show`, `delete`, `hide`, `unhide`, `examples`, `generate` and `add-rule`.
+
+**Alternatively**, you can use regexes in all those commands, in the following way `/regex/flags` (no double quotes) where `regex` is the regex (defined as it should be to work with the package `re` in Python) and `flags` can be any (and as many as you want) of the following:
 
 - `i`: the regex is case-insensitive
 - `g`: the search looks for all matches and not just a match at the beginning of each unit name
