@@ -7,3 +7,4 @@
   - [Files organization](https://github.com/SimGus/Chatette/wiki/Files-organization)
   - [Illustrative examples](https://github.com/SimGus/Chatette/wiki/Illustrative-examples)
 - [Command line interface](https://github.com/SimGus/Chatette/wiki/Command-line-interface)
+- [Using *Chatette* in your own code](https://github.com/SimGus/Chatette/wiki/Using-it-inside-your-own-code)
