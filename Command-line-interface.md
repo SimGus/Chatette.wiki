@@ -42,6 +42,9 @@ The `rasa` adapter makes a `.json` file which can be directly fed to *Rasa NLU*:
 # Generated output
 If no output directory was provided, the outputs will by default be in the directory `output/` (within the directory *Chatette* was called from). Within this directory (or the provided directory), 2 new directories will be created: `train/` that will contain the training datasets, and `test/` which will contain the testing datasets (if any). The datasets contain the generated examples (and possibly a list of entity synonyms) and will be in a file called `output.json` or `output.jsonl`. If more than 10'000 examples are generated, several files will contain them and will be named `output.X.json` or `output.X.jsonl` where `X` is a number.
 
+## Custom behavior
+If you need the program to have a more specific behavior, you will need to use *Chatette* in your own code, as described on [this page](https://github.com/SimGus/Chatette/wiki/Using-it-inside-your-own-code).
+
 # Interactive mode
 Starting with version **1.4.0**, *Chatette* implements an interactive mode, available from the command line.
 
