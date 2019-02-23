@@ -156,6 +156,6 @@ For some of the commands presented earlier, you can precise the variation you ar
 - `i`: the regex is case-insensitive
 - `g`: the search looks for all matches and not just a match at the beginning of each unit name
 
-As examples, `/s.me/` would match units named `some` and `same`; `/s.me/i` could match `some`, `same` and `SOME`; `/s.me/g` would match `some`, `same` and `awesome`; `/s.me/ig` would match `some`, `same`, `SOME`, `awesome` and `Awesome`.
+For instance, `/s.me/` would match units named `some` and `same`; `/s.me/i` could match `some`, `same` and `SOME`; `/s.me/g` would match `some`, `same` and `awesome`; `/s.me/ig` would match `some`, `same`, `SOME`, `awesome` and `Awesome`.
 
 The command executed will then be run against all the units whose name contain at least one match.
