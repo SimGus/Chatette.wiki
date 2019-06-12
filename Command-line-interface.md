@@ -1,7 +1,7 @@
 This page will thoroughly present the command line interface of *Chatette*.
 
 # Environment
-*Chatette* is available for both Python 2.7 and 3.x (>=3.3).
+*Chatette* is available for both Python 2.7 and 3.x (>=3.4).
 In all the commands shown below, we use `python` as an interpreter. Depending on your operating system and particular settings, this command can run any version of Python. Some operating systems use `python3` to directly refer to Python 3.x.
 
 ## Installation
