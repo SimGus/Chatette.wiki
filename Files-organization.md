@@ -21,6 +21,8 @@ A usual way of organizing files is to have the intents inside the master file, a
 ## Base file
 Starting with *v1.5.0*, when using the *Rasa* adapter, you can provide a base file that Chatette will extend. This is convenient when you want to define regexes and lookup tables for the subsequently trained Rasa NLU model.
 
+Providing a base file is completely optional; if no base file is given, no regexes or lookup tables will be defined.
+
 Such a base file thus contains a JSON object with the following format:
 ```json
 {
