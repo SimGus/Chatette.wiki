@@ -34,6 +34,7 @@ Several flags can be used with this command:
 - `-l` or `--local` changes the output path to be specified with respect to the directory in which the template file is, rather than the current working directory.
 - `-a` or `--adapter` followed by the name of an adapter, allows to change the format of the generated examples. 2 adapters are currently available: `jsonl` and `rasa`. They are described in the next section.
 - `--base-file` followed by the path to a base file, which will be extended. Currently only usable with the *Rasa* adapter. Base files are described [here](https://github.com/SimGus/Chatette/wiki/Files-organization#base-file).
+- `-f` or `--force` prevents *Chatette* from asking for confirmation before overwriting output files and folders.
 
 ## Adapters
 The `jsonl` adapter writes the output to two files: one of them contains the generated examples and has the extension `.jsonl`, the other contains the lists of synonyms and is named `synonyms.json`. The examples are written as their internal representation using a JSON formatting with few recurrence in data, in a `.jsonl` file. If no synonyms exist, the file `synonyms.json` isn't created.
