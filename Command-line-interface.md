@@ -5,7 +5,7 @@ This page will thoroughly present the command line interface of *Chatette*.
 In all the commands shown below, we use `python` as an interpreter. Depending on your operating system and particular settings, this command can run any version of Python. Some operating systems use `python3` to directly refer to Python 3.x.
 
 ## Installation
-As explained in the [readme](https://github.com/SimGus/Chatette/blob/dev/README.md), you can install this program from [PyPI](https://pypi.org/project/chatette) using the following command:
+As explained in the [readme](https://github.com/SimGus/Chatette/blob/master/README.md), you can install this program from [PyPI](https://pypi.org/project/chatette) using the following command:
 ```sh
 pip install chatette
 ```
