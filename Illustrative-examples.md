@@ -43,11 +43,11 @@ The aliases are defined in the file `aliases.chatette` and slots are defined in 
     aid
     
 ~[me]
-    {me/us}
+    [me|us]
    
 ~[i need]
-    [&i]{'d/ would?} {need/want}
-    [&i]{'d/ would} like
+    [&i]['d| would?] [need|want]
+    [&i]['d| would] like
 
 ~[can you]
     can you
@@ -177,11 +177,11 @@ As you can see, the last rule in the intent `help` uses a reference to an alias 
     aid
     
 ~[me]
-    {me/us}
+    [me|us]
    
 ~[i need]
-    [&i]{'d/ would?} {need/want}
-    [&i]{'d/ would} like
+    [&i]['d| would?] [need|want]
+    [&i]['d| would] like
 
 ~[can you]
     can you
@@ -189,9 +189,9 @@ As you can see, the last rule in the intent `help` uses a reference to an alias 
     would you [be so kind and?]
     
 ~[thing#singular]
-    {thing/stuff}
+    [thing|stuff]
 ~[thing#plural]
-    {kind of/type of} {things/stuff}
+    [kind of|type of] [things|stuff]
     
     
 ~[book]
@@ -211,10 +211,10 @@ As you can see, the last rule in the intent `help` uses a reference to an alias 
     
 ~[be]
     is
-    {will/would} be
+    [will|would] be
     
 ~[for nb people]
-    for {@[nb-people$one]/@[nb-people$1]}
+    for [@[nb-people$one]|@[nb-people$1]]
     
 ```
 
@@ -250,12 +250,12 @@ As you can see, the last rule in the intent `help` uses a reference to an alias 
 // Slot for the number of people to book a flight for
 // This slot uses arguments
 @[nb-people]
-    {~[nb$1]/~[nb$one]} person = 1
-    {~[nb$2]/~[nb$two]} people = 2
-    {~[nb$3]/~[nb$three]} people = 3
-    {~[nb$4]/~[nb$four]} people = 4
-    {~[nb$5]/~[nb$five]} people = 5
-    {~[nb$6]/~[nb$six]} people = 6
+    [~[nb$1]|~[nb$one]] person = 1
+    [~[nb$2]|~[nb$two]] people = 2
+    [~[nb$3]|~[nb$three]] people = 3
+    [~[nb$4]|~[nb$four]] people = 4
+    [~[nb$5]|~[nb$five]] people = 5
+    [~[nb$6]|~[nb$six]] people = 6
     
 ~[nb$NB]
     exactly $NB
