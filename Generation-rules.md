@@ -5,13 +5,13 @@ We explain here what they are and how to use them.
 A generation rule is a rule that is part of a unit declaration.
 It is parsed by the parser and used by the generator to generate a string (or a set of strings).
 
-A generation rule is actually a sequence of a positive number of *rule contents* or *sub-rules*. A sub-rule can be seen as a smaller rule that is able to generate a string (or a set of strings) as well.
+A generation rule is actually a sequence of a positive number of *rule contents* or *sub-rules*. A sub-rule can be seen as a part of a rule that is able to generate a string (or a set of strings) as well.
 
 Generating a string from a rule simply corresponds to using each of its sub-rule to generate a string, and joining the resulting strings together.
 There are different types of sub-rules, which are described in the following sections.
 
 ## Words
-They are the simplest sub-rules there exist: the only thing they are able to generate is the word they represent.
+They are the simplest sub-rules that exist: the only thing they are able to generate is the word they represent.
 
 To put a word inside a rule, simply write it, separated from other sub-rules by whitespaces or special characters.
 A sequence of words will thus generate the same sequence.
@@ -34,21 +34,30 @@ Backslash      | `\`
 
 If you're not sure whether a character should be escaped or not, escape it. The single backslash will always be removed upon generation.
 
-## Word groups
-This kind of sub-rule simply allows to put words together. If no modifiers change the behavior of a word group, the generated string will be the same as the words that are in the word group.
+## Choices
+A choice is a set of rules which chooses one of those rules at random upon generation, and generates its contents.
+Since *v1.6.0*, there is no limitations on the contents of a choice.
+A choice is denoted with square brackets `[` and `]` enclosing the whole choice, each of the rules it contains being separated by pipes `|`. Prior to *v1.6.0*, their syntax used curly braces `{` and `}`, and slashes `/`. While this syntax is still accepted, it is deprecated and the newer syntax should be used instead.
 
-A word group in a rule is simply denoted using square brackets `[` and `]` around the words that make up the group.
-For example, the sub-rule `[This is a word group]` will generate the string `This is a word group`; the rule `[word group] word [other word group]` will generate the string `word group word other word group`.
+For example, `[hello|Hi]` would generate either `hello` or `Hi` at random; the rule `This is a [nice ~[chatbot]|great thing|cool program]` would generate either `This is a nice chatbot`, `This is a nice chatterbot`, `This is a nice bot`, `This is a great thing` or `This is a cool program`.
 
-Obviously, word groups are not useful unless we use modifiers to change their generation behavior. Modifiers are described [here](https://github.com/SimGus/Chatette/wiki/Generation-modifiers).
+Note that the following unit definitions are similar (they would generate the same strings):
+```
+~[greetings]
+  Hello world
+  Hi world
+```
+and
+```
+~[greetings]
+  [Hello|Hi] world
+```
+As you can see, choices don't need to be used to get a certain result. They are however very useful to prevent your template files from growing too large. An obvious disadvantage is readability.
 
-Additionally to all the special characters that you couldn't use in words, certain other special characters should also be escaped in word groups:
+The special characters that should be escaped if you want to use them inside a choice are the same as those escaped within word groups.
 
-Character name | Symbol
----------------|--------
-Ampersand      | `&`
-Question mark  | `?`
-Slash          | `/`
+Another use of choices is to have only one rule inside it, and use it to apply some modifiers on this rule. Modifiers will be discussed on page [generation modifiers](https://github.com/SimGus/Chatette/wiki/Generation-modifiers).
+Prior to *v1.6.0*, this use of the newer syntax was the only one accepted and was known as the "word groups".
 
 ## Unit references
 This type of sub-rule represents a "call" to a unit defined somewhere else in the template file(s). This "call" asks the unit to generate some string of characters.
@@ -74,28 +83,6 @@ Character name | Symbol
 ---------------|--------
 Hashtag        | `#`
 Dollar sign    | `$`
-
-## Choices
-The last type of sub-rule is choice. A choice is a set of sub-rules which will choose one and only one of them to generate upon generation. This being said, it is currently not supported to put a choice directly inside another choice. All other sub-rules can be put in choices.
-
-A choice is denoted with curly braces `{` and `}` enclosing the whole choice, each of its sub-rules being separated by slashes `/`.
-
-For example, `{hello/Hi}` would generate either `hello` or `Hi` at random; the rule `This is a {nice ~[chatbot]/great thing/cool program}` would generate either `This is a nice chatbot`, `This is a nice chatterbot`, `This is a nice bot`, `This is a great thing` or `This is a cool program`.
-
-Note that the following unit definitions are similar (they would generate the same strings):
-```
-~[greetings]
-  Hello world
-  Hi world
-```
-and
-```
-~[greetings]
-  {Hello/Hi} world
-```
-As you can see, choices don't need to be used to get a certain result. They are however very useful to prevent your template files from growing too large. An obvious disadvantage is readability.
-
-The special characters that should be escaped if you want to use them inside a choice are the same as those escaped within word groups.
 
 *****
 Except for simple words, all those sub-rules can have their generation behavior modified thanks to modifiers which are described [here](https://github.com/SimGus/Chatette/wiki/Generation-modifiers).
