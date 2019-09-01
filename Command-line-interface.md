@@ -1,11 +1,11 @@
 This page will thoroughly present the command line interface of *Chatette*.
 
 # Environment
-*Chatette* is available for both Python 2.7 and 3.x (>=3.3).
+*Chatette* is available for both Python 2.7 and 3.x (>=3.4).
 In all the commands shown below, we use `python` as an interpreter. Depending on your operating system and particular settings, this command can run any version of Python. Some operating systems use `python3` to directly refer to Python 3.x.
 
 ## Installation
-As explained in the [readme](https://github.com/SimGus/Chatette/blob/dev/README.md), you can install this program from [PyPI](https://pypi.org/project/chatette) using the following command:
+As explained in the [readme](https://github.com/SimGus/Chatette/blob/master/README.md), you can install this program from [PyPI](https://pypi.org/project/chatette) using the following command:
 ```sh
 pip install chatette
 ```
@@ -33,6 +33,8 @@ Several flags can be used with this command:
 - `-s` or `--seed` followed by any string of characters (without whitespaces). This string will be used as a seed for the random generator: using the same seed on the same input file(s) will generate the same output(s).
 - `-l` or `--local` changes the output path to be specified with respect to the directory in which the template file is, rather than the current working directory.
 - `-a` or `--adapter` followed by the name of an adapter, allows to change the format of the generated examples. 2 adapters are currently available: `jsonl` and `rasa`. They are described in the next section.
+- `--base-file` followed by the path to a base file, which will be extended. Currently only usable with the *Rasa* adapter. Base files are described [here](https://github.com/SimGus/Chatette/wiki/Files-organization#base-file).
+- `-f` or `--force` prevents *Chatette* from asking for confirmation before overwriting output files and folders.
 
 ## Adapters
 The `jsonl` adapter writes the output to two files: one of them contains the generated examples and has the extension `.jsonl`, the other contains the lists of synonyms and is named `synonyms.json`. The examples are written as their internal representation using a JSON formatting with few recurrence in data, in a `.jsonl` file. If no synonyms exist, the file `synonyms.json` isn't created.
@@ -156,6 +158,6 @@ For some of the commands presented earlier, you can precise the variation you ar
 - `i`: the regex is case-insensitive
 - `g`: the search looks for all matches and not just a match at the beginning of each unit name
 
-As examples, `/s.me/` would match units named `some` and `same`; `/s.me/i` could match `some`, `same` and `SOME`; `/s.me/g` would match `some`, `same` and `awesome`; `/s.me/ig` would match `some`, `same`, `SOME`, `awesome` and `Awesome`.
+For instance, `/s.me/` would match units named `some` and `same`; `/s.me/i` could match `some`, `same` and `SOME`; `/s.me/g` would match `some`, `same` and `awesome`; `/s.me/ig` would match `some`, `same`, `SOME`, `awesome` and `Awesome`.
 
 The command executed will then be run against all the units whose name contain at least one match.
