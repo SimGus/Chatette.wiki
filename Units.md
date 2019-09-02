@@ -77,13 +77,15 @@ For example, if in the previous example, you wanted `Firefox`, `FireFox` and `ff
    FireFox = Firefox
    ff=Firefox
    Chrome/Chromium
+   Brave browser
    //...
 ```
 Note that you can achieve the same thing using a choice (see [generation rules](https://github.com/SimGus/Chatette/wiki/Generation-rules)) as in the following declaration:
 ```
 @[browser]
-   {Firefox/FireFox/ff} = Firefox
+   [Firefox|FireFox|ff] = Firefox
    Chrome/Chromium
+   Brave browser
    //...
 ```
 
