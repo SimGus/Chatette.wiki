@@ -41,7 +41,7 @@ A template file is made up of lines of text. Each line of the file can be one of
 
 4. **Inclusion of another file**
 
-   Those lines tell the parser to include another file at this place. They begin with a pipe symbol `|` (no indentation allowed), followed by the path for the file. The path is relative to the template file on which the script was ran (i.e. the "master" file).
+   Those lines tell the parser to include another file at this place. They begin with a pipe symbol `|` (no indentation allowed), followed by the path for the file. The path is relative to the template file that is currently being parsed.
 
 A template file will thus have a structure that is akin to the following one:
 ```
