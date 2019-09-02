@@ -36,7 +36,7 @@ from chatette.adapters.factory import adapter_factory
 parser = Parser(master_file_path)
 parser.parse()
 # Generate the training examples
-generator = Generator(parser)
+generator = Generator()
 training_examples = list(generator.generate_train())
 # Write the training examples to the output file
 adapter = adapter_factory("rasa")
