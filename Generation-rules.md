@@ -57,7 +57,7 @@ As you can see, choices don't need to be used to get a certain result. They are 
 The special characters that should be escaped if you want to use them inside a choice are the same as those escaped within word groups.
 
 Another use of choices is to have only one rule inside it, and use it to apply some modifiers on this rule. Modifiers will be discussed on page [generation modifiers](https://github.com/SimGus/Chatette/wiki/Generation-modifiers).
-Prior to *v1.6.0*, this use of the newer syntax was the only one accepted and was known as the "word groups".
+Prior to *v1.6.0*, this use of the newer syntax was the only one accepted and was known as the *"word groups"*.
 
 ## Unit references
 This type of sub-rule represents a "call" to a unit defined somewhere else in the template file(s). This "call" asks the unit to generate some string of characters.
