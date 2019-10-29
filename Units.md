@@ -15,7 +15,6 @@ Slash          | `/`
 Double slashes | `//`
 Semi-colon     | `;`
 Hashtag        | `#`
-Slash          | `/`
 Dollar sign    | `$`
 Ampersand      | `&`
 Square brackets| `[` and `]`
