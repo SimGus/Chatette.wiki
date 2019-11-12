@@ -27,7 +27,7 @@ For example, the rule `I don't like [world?WWII] war[ II?WWII].` generates `I do
 The constraints on which characters can be used within a modifier name are the same than for a unit identifier.
 
 #### Opposite named random modifiers
-Starting with *v1.6.1*, adding an exclamation point `!` will turn a named random modifier into an *opposite* named random modifier. Items with that modifier simply will generate when items with the corresponding "non-opposite" modifier don't, and will not generate when those items do.
+Starting with *v1.6.1*, adding an exclamation point `!` before the name of a random modifier will turn it into an *opposite* named random modifier. Items with that modifier simply will generate when items with the corresponding "non-opposite" modifier don't, and will not generate when those items do.
 
 For example, the rule `I [do?name] [don't?!name] like this [at all?!name]` will generate either `I do like this` or `I don't like this at all`. (Note that it will never generate `I like this`, if you want this behavior, you will need to use choices in the rule.)
 
