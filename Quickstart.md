@@ -137,7 +137,7 @@ Sub-rule type | Sub-rule      | Possible generated string(s)
 --------------|---------------|------------------------------
 Word          | `test`        | `test`
 Unit reference| `~[alias]`    | *Depends on the unit declaration labelled `alias`*
-Choice        | `[choice1|choice two|[third choice]|longer choice [very long]]` | `choice1`, `choice two`, `third choice` or `longer choice very long`
+Choice        | `[choice1\|choice two\|[third choice]\|longer choice [very long]]` | `choice1`, `choice two`, `third choice` or `longer choice very long`
 
 Note that you can specify one and only one rule per line, and that no rule can span several lines.
 

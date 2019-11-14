@@ -26,6 +26,13 @@ For example, the rule `I don't like [world?WWII] war[ II?WWII].` generates `I do
 
 The constraints on which characters can be used within a modifier name are the same than for a unit identifier.
 
+### Opposite named random modifiers
+Starting with *v1.6.1*, adding an exclamation point `!` before the name of a random modifier will turn it into an *opposite* named random modifier. Items with that modifier simply will generate when items with the corresponding "non-opposite" modifier don't, and will not generate when those items do.
+
+For example, the rule `I [do?name] [don't?!name] like this [at all?!name]` will generate either `I do like this` or `I don't like this at all`. (Note that it will never generate `I like this`, if you want this behavior, you will need to use choices in the rule.)
+
+Of course, if the modifier is unnamed (e.g. `[test?!]`), this will behave exactly as a random modifier (e.g. `[test?]`).
+
 ### Custom probability of random generation
 A last thing that can be customized with those modifiers is the probability that a sub-rule is generated (instead of the default 50/50 chances). This is customized by appending a slash `/` after the random generation modifier (and after its name if it has one), and a number which represents the probability (in percents) that the sub-rules gets generated. For example, `[test?/80]` will generate `test` 80% of the time and nothing 20% of the time.
 It is allowed to add the percent sign `%` after the number for legibility reasons (hence, `[test?/80]` and `[test?/80%]` are considered to be the same thing).
