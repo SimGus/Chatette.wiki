@@ -18,11 +18,10 @@ python -m chatette PATH/TO/TEMPLATE/FILE
 ## DSL main specifications
 In template files, everything on a line that comes after a double slash `//` is a comment and will be ignored by the program.
 
-The DSL will be presented using comments wihtin an example.
+The DSL will be presented using comments within an example.
 
 ```
 // Lines starting with double slash are comments and are ignored
-
    // Indented and empty lines are also ignored
 
 // Other template files can be included inside a file
