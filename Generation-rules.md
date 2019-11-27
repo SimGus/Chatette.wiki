@@ -25,6 +25,7 @@ Character name | Symbol
 ---------------|--------
 Semi-colon     | `;`
 Double slashes | `//`
+Semi-colon     | `;`
 Square brackets| `[` and `]`
 Curly braces   | `{` and `}`
 Tilde          | `~`
