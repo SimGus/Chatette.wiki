@@ -40,7 +40,7 @@ Hashtag        | `#`
 Dollar sign    | `$`
 Ampersand      | `&`
 
-Note that in most unambiguous cases, escaping a character will not be required. If the parsing fails however, try escaping those characters (not other ones).
+Note that in some unambiguous cases, escaping a character will not be required. If the parsing fails however, try escaping those characters (not other ones).
 
 ## Choices
 A choice is a set of rules which chooses one of those rules at random upon generation, and generates its contents.
