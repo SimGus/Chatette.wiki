@@ -25,6 +25,7 @@ Character name | Symbol
 ---------------|--------
 Semi-colon     | `;`
 Double slashes | `//`
+Slash          | `/`
 Semi-colon     | `;`
 Square brackets| `[` and `]`
 Curly braces   | `{` and `}`
@@ -32,8 +33,13 @@ Tilde          | `~`
 At sign        | `@`
 Percent symbol | `%`
 Backslash      | `\`
+Pipe           | `|`
+Question mark  | `?`
+Hashtag        | `#`
+Dollar sign    | `$`
+Ampersand      | `&`
 
-If you're not sure whether a character should be escaped or not, escape it. The single backslash will always be removed upon generation.
+Note that in most unambiguous cases, escaping a character will not be required. If the parsing fails however, try escaping those characters (not other ones).
 
 ## Choices
 A choice is a set of rules which chooses one of those rules at random upon generation, and generates its contents.
