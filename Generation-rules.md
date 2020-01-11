@@ -24,7 +24,6 @@ Here is an exhaustive list of characters that can be escaped:
 
 Character name | Symbol
 ---------------|--------
-Semi-colon     | `;`
 Double slashes | `//`
 Slash          | `/`
 Semi-colon     | `;`
@@ -34,7 +33,7 @@ Tilde          | `~`
 At sign        | `@`
 Percent symbol | `%`
 Backslash      | `\`
-Pipe           | `|`
+Pipe           | `\|`
 Question mark  | `?`
 Hashtag        | `#`
 Dollar sign    | `$`
