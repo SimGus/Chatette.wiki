@@ -153,7 +153,7 @@ The mandatory information in the declarations is:
 - the type of unit being declared, denoted with a special character the line starts with,
 - a name to refer to this particular unit, which is a string containing any characters (including whitespaces) except special characters (unless they are escaped using a backslash `\`).
 
-Here are all the characters that should be escaped if you want to use them in a unit identifier (i.e. use `\;` instead of `,`): `?`, `;`, `/`, `//`, `#`, `$`, `&`, `[` and `]`.
+Here are all the characters that can be escaped if you want to use them in a unit identifier (i.e. use `\;` instead of `;`): `;`, `//`, `/`, `[`, `[`, `{`, `}`, `~`, `@`, `%`, `\`, `|`, `?`, `#`, `$` and `&`.
 
 Other optional information will be discussed below.
 
