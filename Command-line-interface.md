@@ -32,14 +32,18 @@ Several flags can be used with this command:
 - `-o` or `--output` followed by the directory in which the output files should be saved.
 - `-s` or `--seed` followed by any string of characters (without whitespaces). This string will be used as a seed for the random generator: using the same seed on the same input file(s) will generate the same output(s).
 - `-l` or `--local` changes the output path to be specified with respect to the directory in which the template file is, rather than the current working directory.
-- `-a` or `--adapter` followed by the name of an adapter, allows to change the format of the generated examples. 2 adapters are currently available: `jsonl` and `rasa`. They are described in the next section.
+- `-a` or `--adapter` followed by the name of an adapter, allows to change the format of the generated examples. 3 adapters are currently available: `jsonl`, `rasa` and `rasa-md` (or `rasamd`). They are described in the next section.
 - `--base-file` followed by the path to a base file, which will be extended. Currently only usable with the *Rasa* adapter. Base files are described [here](https://github.com/SimGus/Chatette/wiki/Files-organization#base-file).
 - `-f` or `--force` prevents *Chatette* from asking for confirmation before overwriting output files and folders.
 
 ## Adapters
+The files that will be created for both the training and testing data depend on which adapter is used. Currently, all adapters organize the training data and the test data using the same file types and formats. See the following section for a description of how the whole output is organized.
+
 The `jsonl` adapter writes the output to two files: one of them contains the generated examples and has the extension `.jsonl`, the other contains the lists of synonyms and is named `synonyms.json`. The examples are written as their internal representation using a JSON formatting with few recurrence in data, in a `.jsonl` file. If no synonyms exist, the file `synonyms.json` isn't created.
 
 The `rasa` adapter makes a `.json` file which can be directly fed to *Rasa NLU*: it contains the generated examples and lists of example in the JSON formatting that *Rasa NLU* uses.
+
+The `rasa-md` or `rasamd` adapter makes a `.md` file which can be used as an input to *Rasa NLU*: it uses the Markdown format described in [Rasa official documentation](https://rasa.com/docs/rasa/nlu/training-data-format/).
 
 # Generated output
 If no output directory was provided, the outputs will by default be in the directory `output/` (within the directory *Chatette* was called from). Within this directory (or the provided directory), 2 new directories will be created: `train/` that will contain the training datasets, and `test/` which will contain the testing datasets (if any). The datasets contain the generated examples (and possibly a list of entity synonyms) and will be in a file called `output.json` or `output.jsonl`. If more than 10'000 examples are generated, several files will contain them and will be named `output.X.json` or `output.X.jsonl` where `X` is a number.
