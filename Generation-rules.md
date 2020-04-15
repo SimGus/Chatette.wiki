@@ -18,21 +18,28 @@ A sequence of words will thus generate the same sequence.
 
 For example, the rule `hello` will generate the string `hello`, while the rule `I'm back`, made of 2 words (`I'm` and `back`), will generate `I'm back`.
 
-There are a certain number of special characters that are used to give information to the parser and generator. If you want to use one of those symbols as part of a word, you will need to escape them using a backslash `\` (e.g. use `\;` instead of `;`). The (single) backslashes will always be removed upon generation.
-Here is an exhaustive list of characters that should be escaped in order to be used inside a word:
+There are a certain number of special characters that are used to give information to the parser and generator. If you want to use one of those symbols as part of a word, the name of a unit or any other place, you might need to escape them using a backslash `\` (e.g. use `\;` instead of `;`).
+
+Here is an exhaustive list of characters that can be escaped:
 
 Character name | Symbol
 ---------------|--------
-Semi-colon     | `;`
 Double slashes | `//`
+Slash          | `/`
+Semi-colon     | `;`
 Square brackets| `[` and `]`
 Curly braces   | `{` and `}`
 Tilde          | `~`
 At sign        | `@`
 Percent symbol | `%`
 Backslash      | `\`
+Pipe           | `\|`
+Question mark  | `?`
+Hashtag        | `#`
+Dollar sign    | `$`
+Ampersand      | `&`
 
-If you're not sure whether a character should be escaped or not, escape it. The single backslash will always be removed upon generation.
+Note that in some unambiguous cases, escaping a character will not be required. If the parsing fails however, try escaping those characters (not other ones).
 
 ## Choices
 A choice is a set of rules which chooses one of those rules at random upon generation, and generates its contents.
