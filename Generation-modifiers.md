@@ -17,7 +17,7 @@ This modifier tells the generator that the particular sub-rule is allowed to not
 
 This modifier is noted with a question mark `?` that is appended to the contents of the sub-rule (within the brackets).
 
-For example, the choice `[please?]` will generate either `please` or ` `; the choice `[hello|hi?]` will generate `hello`, `hi` or ``. The rule `Yes [please?]` can will generate 50% of the time `Yes` and the rest of the time `Yes please`.
+For example, the choice `[please?]` will generate either `please` or ` `; the choice `[hello|hi?]` will generate `hello`, `hi` or ` `. The rule `Yes [please?]` can will generate 50% of the time `Yes` and the rest of the time `Yes please`.
 
 ### Named random generation
 If several sub-rules should be randomly generated, but only each of them at the same time, you will need to use *named random generation modifiers*. Naming a random generation modifier is done by simply appending the name of the random generation to the question mark. Giving the same name to the random generation modifier of several sub-rules will make them all generate 50% of the time and each not generate the rest of the time, but never will one sub-rule generate and another one with the same modifier name not generate.
